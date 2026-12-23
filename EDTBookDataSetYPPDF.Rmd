@@ -1,0 +1,145 @@
+---
+title: "EDTBookDataSetYP PDF"
+author: "Yareli Portillo"
+date: "2026-12-02"
+output: html_document
+editor_options: 
+  markdown: 
+    wrap: 72
+---
+
+#Analyzing Best-selling-books data set to find meaningful connections
+and learn to analyze a data set. I opened the data set and I was able to
+view it in R.
+
+```{r introduction, include=TRUE}
+#Opening the data set and viewing it. 
+books<-read.csv("best-selling-books.csv")
+
+head(books)
+View(books)
+
+```
+
+#Data set Overview. Names of columns, number of columns, structure,
+summary, and checking for missing values. Checks for the basic
+dimensions of the data set and other variables of the best-selling-books
+data set.
+
+```{r overview}
+dim(books)
+
+names(books)
+
+str(books)
+
+summary(books)
+
+colSums(is.na(books))
+```
+
+##Books by Original Language.
+I counted the book in each original language and sorted the counts from most to least common.
+
+```{r books-by-language}
+#Books by Original Language
+table(books$Original.language)
+
+language_counts <- table(books$Original.language)
+sort(language_counts, decreasing = TRUE)
+
+barplot(sort(language_counts, decreasing = TRUE),
+        las = 2,
+        cex.names = 0.7,
+        main = "Number of Books by Original Language",
+        ylab="Number of books",
+        col=c('lightblue'))
+
+```
+
+##Books sorted by sales Sorted the books from lowest to highest sales.
+
+```{r books-by-sales}
+books[order(books$Approximate.sales.in.millions), ]
+
+head(books$First.published)
+
+year_counts<-table(books$First.published)
+
+head(sort(year_counts, decreasing=TRUE))
+
+```
+
+##Most common publication dates.
+I found out how many books were published in each year. Organized from highest to lowest.
+
+```{r books-by-common-date}
+head(books$First.published)
+
+year_counts<-table(books$First.published)
+
+head(sort(year_counts, decreasing=TRUE))
+
+```
+
+##Most books published in each year visual. 
+The top 10 years were represented in this graph with the number of books in each of those
+years.
+
+```{r books-by-publication-date}
+top10years<-sort(year_counts,decreasing=TRUE)[1:10]
+top10years
+names(top10years)
+
+barplot(top10years, las=2, ylab="Number of Books", main="Top 10 Publication Years", col=c("steelblue","seagreen", "salmon"))
+
+
+```
+
+##Books sales by publication year visual.
+This is a scatter plot showcasing the approximate sales in millions according to the publishing year. It should be skewed heavily to the right.
+
+```{r books-sales-year}
+str(books$First.published)
+
+plot(books$First.published, books$Approximate.sales.in.millions, xlab="Publication year", ylab="Approximate sales (millions)", main="Books sales by publication year")
+summary(books$Approximate.sales.in.millions)
+sum(books$Approximate.sales.in.millions==200)
+
+```
+
+##Yareli Portillo's top 10 books from this data set.
+This was a difficult decision because I have read and enjoyed many books from this data set but I chose my top 10. The list has the names, numbers in the list by sales, and when it was published.
+
+```{r YP-top-10-books}
+unique(books$Book)
+Mytop10<-c("The Book Thief", "The Shadow of the Wind (La sombra del viento)",
+           "The Catcher in the Rye",
+           "The Hobbit",  
+           "Harry Potter and the Philosopher's Stone",
+           "War and Peace (Война и мир)",
+           "Harry Potter and the Prisoner of Azkaban",
+           "The Godfather",
+           "The Divine Comedy (La Divina Commedia)", "A Tale of Two Cities" )
+
+books$Book[books$Book %in% Mytop10]
+
+favorite_rows <- match(Mytop10, books$Book)
+favorites_df <- books[favorite_rows, ]
+rownames(favorites_df) <- NULL
+
+favorites_df
+
+favorites_df <- books[
+  favorite_rows,
+  c("Book", "First.published", "Approximate.sales.in.millions")
+]
+
+rownames(favorites_df) <- NULL
+favorites_df
+
+
+```
+
+Thank you for checking out my code that I made for analyzing the
+best-selling-books data set from Kaggle.
